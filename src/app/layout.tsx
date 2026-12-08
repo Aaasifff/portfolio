@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Space_Grotesk, JetBrains_Mono, Inter } from 'next/font/google';
 import { DEFAULT_NAME, DEFAULT_TITLE, getProfile } from '@/lib/content';
 import { getSiteUrl } from '@/lib/site';
+import SpaceWater from '@/components/effects/SpaceWater';
 import './globals.css';
 
 const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space', display: 'swap' });
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <SpaceWater />
         {children}
       </body>
     </html>
