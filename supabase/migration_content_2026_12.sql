@@ -18,6 +18,8 @@ update profile set
   title = 'Junior AI & Python Developer',
   roles = array['Junior AI & Python Developer'],
   location = 'Dubai, UAE',
+  -- Draft wording: edit it, or delete this line to keep your current intro.
+  hero_intro = 'I build Python and AI applications: speech-to-text, local LLMs and retrieval-augmented generation (RAG).',
   updated_at = now();
 
 -- 3. RP2 internship (skipped if it is already there).

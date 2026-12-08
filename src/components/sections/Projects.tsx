@@ -10,7 +10,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
 
   return (
     <Section id="projects" title="Projects">
-      <ul className="grid md:grid-cols-2 gap-5">
+      <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {projects.map((p) => (
           <li key={p.id} className="card card-link relative flex flex-col overflow-hidden">
             {p.image_url && (
@@ -20,7 +20,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
                   alt={`Screenshot of ${p.title}`}
                   fill
                   className="object-cover object-top"
-                  sizes="(max-width: 768px) 100vw, 480px"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
                 />
               </div>
             )}
