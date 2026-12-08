@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { Download, FileText, MapPin } from 'lucide-react';
-import { DEFAULT_LOCATION, DEFAULT_NAME, DEFAULT_TITLE, HOMETOWN, resumeLink } from '@/lib/content';
+import { DEFAULT_LOCATION, DEFAULT_NAME, DEFAULT_TITLE, resumeLink } from '@/lib/content';
 import { normalizeUrl } from '@/lib/utils';
 import type { Profile } from '@/lib/types';
 
@@ -33,7 +33,6 @@ export default function Hero({ profile }: { profile: Profile | null }) {
               <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-sm text-ink-dim">
                 <MapPin size={14} aria-hidden="true" />
                 <span>{profile?.location || DEFAULT_LOCATION}</span>
-                <span className="text-ink-faint">· from {HOMETOWN}</span>
               </p>
             </div>
           </div>

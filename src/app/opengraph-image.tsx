@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
-import { DEFAULT_LOCATION, DEFAULT_NAME, DEFAULT_TITLE, HOMETOWN, getProfile } from '@/lib/content';
+import { DEFAULT_LOCATION, DEFAULT_NAME, DEFAULT_TITLE, getProfile } from '@/lib/content';
 
 export const alt = 'Asif Haneefa — portfolio';
 export const size = { width: 1200, height: 630 };
@@ -30,7 +30,7 @@ export default async function OpenGraphImage() {
           <div style={{ fontSize: 84 }}>{profile?.name?.trim() || DEFAULT_NAME}</div>
           <div style={{ fontSize: 42, color: '#93c5fd', marginTop: 14 }}>{profile?.title || DEFAULT_TITLE}</div>
           <div style={{ fontSize: 30, color: '#9ca3af', marginTop: 36 }}>
-            {`${profile?.location || DEFAULT_LOCATION} · from ${HOMETOWN}`}
+            {profile?.location || DEFAULT_LOCATION}
           </div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse needs a plain img */}
