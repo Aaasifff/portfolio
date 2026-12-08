@@ -5,6 +5,12 @@ import { redirect } from 'next/navigation';
 import { requireAdmin, friendlyError } from '@/lib/supabase/require-admin';
 import { slugify } from '@/lib/utils';
 
+const lines = (value: FormDataEntryValue | null) =>
+  String(value || '')
+    .split('\n')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
 export async function saveProject(formData: FormData) {
   const supabase = await requireAdmin();
   const id = String(formData.get('id') || '');
@@ -16,6 +22,10 @@ export async function saveProject(formData: FormData) {
     tag: String(formData.get('tag') || ''),
     summary: String(formData.get('summary') || ''),
     body: String(formData.get('body') || ''),
+    problem: String(formData.get('problem') || '').trim(),
+    architecture: lines(formData.get('architecture')),
+    hard_bug: String(formData.get('hard_bug') || '').trim(),
+    limits: lines(formData.get('limits')),
     highlights: String(formData.get('highlights') || '')
       .split('\n')
       .map((s) => s.trim())
@@ -42,6 +52,7 @@ export async function saveProject(formData: FormData) {
   }
 
   revalidatePath('/');
+  revalidatePath('/projects/[slug]', 'page');
   revalidatePath('/admin/projects');
   redirect('/admin/projects');
 }
@@ -51,5 +62,6 @@ export async function deleteProject(id: string) {
   const { error } = await supabase.from('projects').delete().eq('id', id);
   if (error) return { error: friendlyError(error) };
   revalidatePath('/');
+  revalidatePath('/projects/[slug]', 'page');
   revalidatePath('/admin/projects');
 }

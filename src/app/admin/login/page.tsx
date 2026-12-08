@@ -8,7 +8,7 @@ export default async function LoginPage({
   const { error } = await searchParams;
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-6 bg-bg">
+    <main id="main" className="min-h-screen flex items-center justify-center px-6 bg-bg">
       <div className="glass w-full max-w-[380px] p-8">
         <div className="font-mono text-xs tracking-[0.2em] text-accent uppercase mb-2">Admin</div>
         <h1 className="font-display text-2xl mb-6">Sign in</h1>
@@ -45,6 +45,6 @@ export default async function LoginPage({
           see the README for setup steps.
         </p>
       </div>
-    </div>
+    </main>
   );
 }

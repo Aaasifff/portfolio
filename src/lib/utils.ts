@@ -15,7 +15,8 @@ export function slugify(input: string): string {
 
 export function formatDate(date: string | null | undefined): string {
   if (!date) return 'Present';
-  return new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
+  // Date-only values are UTC midnight; formatting in UTC keeps the month right.
+  return new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' });
 }
 
 // A URL saved without a protocol (e.g. "linkedin.com/in/x" instead of

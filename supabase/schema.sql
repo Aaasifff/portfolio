@@ -10,9 +10,9 @@ create extension if not exists "uuid-ossp";
 -- ---------------------------------------------------------------------------
 create table if not exists profile (
   id uuid primary key default uuid_generate_v4(),
-  name text not null default 'Asif',
-  title text not null default 'AI & Generative AI Engineer',
-  roles text[] not null default array['Generative AI Engineer','RAG & LLM Developer','Offline-first AI Builder'],
+  name text not null default 'Asif Haneefa',
+  title text not null default 'Junior AI & Python Developer',
+  roles text[] not null default array['Junior AI & Python Developer'],
   hero_intro text not null default '',
   about_p1 text not null default '',
   about_p2 text not null default '',
@@ -46,6 +46,10 @@ create table if not exists projects (
   live_url text,
   github_url text,
   image_url text,
+  problem text not null default '',
+  architecture text[] not null default '{}',
+  hard_bug text not null default '',
+  limits text[] not null default '{}',
   status text not null default 'shipped', -- shipped | in_progress | archived
   featured boolean not null default false,
   sort_order integer not null default 0,
@@ -204,13 +208,13 @@ create policy "admin delete media" on storage.objects for delete using (bucket_i
 -- ============================================================================
 insert into profile (name, title, hero_intro, about_p1, about_p2, education_summary, location, focus_area, open_to, email)
 values (
-  'Asif',
-  'AI & Generative AI Engineer',
+  'Asif Haneefa',
+  'Junior AI & Python Developer',
   '2025 graduate in AI & Data Science building offline-capable AI tools — real-time speech interfaces, local-LLM copilots, and retrieval-augmented systems that don''t need the cloud to work.',
   'I build AI systems that work offline-first — pairing local speech recognition and local language models so the tools I ship don''t depend on an internet connection or a metered API to be useful.',
   'My focus right now is generative AI and retrieval-augmented generation — taking a rough enterprise idea and scoping it down into a working prototype I can ship, test, and explain in an interview.',
   E'B.E. AI & Data Science\nVinayaka Mission''s Research Foundation\n2021 – 2025',
-  'Kerala, India',
+  'Dubai, UAE',
   'LLMs, RAG & local-first AI tooling',
   'Data Science · AI/ML · Python Dev roles',
   'asifhaneefa2003@gmail.com'
@@ -269,7 +273,9 @@ on conflict do nothing;
 
 insert into experience (role, organization, start_date, end_date, description, sort_order) values
 ('NLP Developer Intern', 'HCL Technologies', '2025-01-01', '2025-04-30',
- 'Worked on natural-language processing tasks as part of a 4-month internship, applying core NLP techniques in a production-adjacent environment.', 1)
+ 'Worked on natural-language processing tasks as part of a 4-month internship, applying core NLP techniques in a production-adjacent environment.', 1),
+('Data Science Intern', 'RP2 (Rounded Professional Program)', '2026-02-01', '2026-11-30',
+ 'Worked on data science projects using SQL.', 0)
 on conflict do nothing;
 
 insert into education (degree, institution, start_date, end_date, description, sort_order) values

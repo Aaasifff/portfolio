@@ -53,9 +53,37 @@ export default function ProjectForm({ project }: { project?: Project }) {
         <textarea name="summary" defaultValue={project?.summary} rows={2} />
       </div>
 
+      <label className="block">
+        <span className="font-mono text-[10.5px] tracking-wide text-ink-faint uppercase block mb-1.5">
+          Problem <span className="normal-case">(one line, shows on the card)</span>
+        </span>
+        <textarea name="problem" defaultValue={project?.problem || ''} rows={2} />
+      </label>
+
+      <label className="block">
+        <span className="font-mono text-[10.5px] tracking-wide text-ink-faint uppercase block mb-1.5">
+          Architecture <span className="normal-case">(one diagram step per line: Name | detail)</span>
+        </span>
+        <textarea name="architecture" defaultValue={project?.architecture?.join('\n')} rows={4} />
+      </label>
+
+      <label className="block">
+        <span className="font-mono text-[10.5px] tracking-wide text-ink-faint uppercase block mb-1.5">
+          Hard bug solved <span className="normal-case">(leave blank to hide)</span>
+        </span>
+        <textarea name="hard_bug" defaultValue={project?.hard_bug || ''} rows={3} />
+      </label>
+
+      <label className="block">
+        <span className="font-mono text-[10.5px] tracking-wide text-ink-faint uppercase block mb-1.5">
+          Limits <span className="normal-case">(one per line, leave blank to hide)</span>
+        </span>
+        <textarea name="limits" defaultValue={project?.limits?.join('\n')} rows={3} />
+      </label>
+
       <div>
         <label className="font-mono text-[10.5px] tracking-wide text-ink-faint uppercase block mb-1.5">
-          Highlights <span className="normal-case text-ink-faint">(one per line, shown in the modal)</span>
+          Highlights <span className="normal-case text-ink-faint">(one per line, shown on the project page)</span>
         </label>
         <textarea name="highlights" defaultValue={project?.highlights?.join('\n')} rows={5} />
       </div>

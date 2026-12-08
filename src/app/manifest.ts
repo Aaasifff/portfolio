@@ -2,15 +2,13 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Asif — AI & Generative AI Engineer',
-    short_name: 'Asif AI',
-    description: 'Portfolio of an AI & Generative AI Engineer',
+    name: 'Asif Haneefa — Junior AI & Python Developer',
+    short_name: 'Asif Haneefa',
+    description: 'Portfolio of Asif Haneefa, Junior AI & Python Developer in Dubai, UAE',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0a0b10',
-    theme_color: '#0a0b10',
-    icons: [
-      { src: '/icon.png', sizes: '512x512', type: 'image/png' },
-    ],
+    background_color: '#09090b',
+    theme_color: '#09090b',
+    icons: [{ src: '/icon.png', sizes: '512x512', type: 'image/png' }],
   };
 }
