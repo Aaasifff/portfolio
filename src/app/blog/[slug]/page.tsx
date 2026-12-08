@@ -1,14 +1,14 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { createClient } from '@/lib/supabase/server';
+import { createPublicClient } from '@/lib/supabase/public';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 
 export const revalidate = 60;
 
 async function getPost(slug: string) {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data } = await supabase.from('blog_posts').select('*').eq('slug', slug).eq('published', true).single();
   return data;
 }
@@ -32,7 +32,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   return (
     <>
       <Navbar />
-      <article className="relative z-[1] pt-28 pb-16 sm:pt-32 sm:pb-24 px-6 max-w-[720px] mx-auto">
+      <main id="main">
+      <article className="py-10 sm:py-16 px-5 max-w-[720px] mx-auto">
         <Link href="/#blog" className="font-mono text-xs text-accent hover:underline">
           ← Back
         </Link>
@@ -44,6 +45,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           {post.content}
         </div>
       </article>
+      </main>
       <Footer />
     </>
   );

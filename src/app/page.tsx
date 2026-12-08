@@ -1,4 +1,5 @@
-import { createClient } from '@/lib/supabase/server';
+import { createPublicClient } from '@/lib/supabase/public';
+import { getProfile, getProjects, unwrap } from '@/lib/content';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Hero from '@/components/sections/Hero';
@@ -10,34 +11,36 @@ import Certifications from '@/components/sections/Certifications';
 import Blog from '@/components/sections/Blog';
 import Contact from '@/components/sections/Contact';
 
-// Revalidate the homepage every 60s so admin edits show up without a full rebuild.
+// Revalidate every 60s so admin edits show up without a rebuild.
 export const revalidate = 60;
 
 export default async function Home() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
-  const [{ data: profile }, { data: projects }, { data: skills }, { data: experience }, { data: education }, { data: certifications }, { data: posts }] =
+  const [profile, projects, skills, experience, education, certifications, posts] =
     await Promise.all([
-      supabase.from('profile').select('*').single(),
-      supabase.from('projects').select('*').order('sort_order'),
-      supabase.from('skills').select('*').order('sort_order'),
-      supabase.from('experience').select('*').order('sort_order'),
-      supabase.from('education').select('*').order('sort_order'),
-      supabase.from('certifications').select('*').order('sort_order'),
-      supabase.from('blog_posts').select('*').eq('published', true).order('published_at', { ascending: false }),
+      getProfile(),
+      getProjects(),
+      supabase.from('skills').select('*').order('sort_order').then(unwrap),
+      supabase.from('experience').select('*').order('sort_order').then(unwrap),
+      supabase.from('education').select('*').order('sort_order').then(unwrap),
+      supabase.from('certifications').select('*').order('sort_order').then(unwrap),
+      supabase.from('blog_posts').select('*').eq('published', true).order('published_at', { ascending: false }).then(unwrap),
     ]);
 
   return (
     <>
       <Navbar />
-      <Hero profile={profile} />
-      <About profile={profile} />
-      <Skills skills={skills || []} />
-      <Projects projects={projects || []} />
-      <Experience experience={experience || []} education={education || []} />
-      <Certifications certifications={certifications || []} />
-      <Blog posts={posts || []} />
-      <Contact profile={profile} />
+      <main id="main">
+        <Hero profile={profile} />
+        <Projects projects={projects} />
+        <Experience experience={experience || []} education={education || []} />
+        <Skills skills={skills || []} />
+        <About profile={profile} />
+        <Certifications certifications={certifications || []} />
+        <Blog posts={posts || []} />
+        <Contact profile={profile} />
+      </main>
       <Footer />
     </>
   );

@@ -36,6 +36,12 @@ export interface Project {
   status: 'shipped' | 'in_progress' | 'archived';
   featured: boolean;
   sort_order: number;
+  /** One-line problem statement shown on the card. */
+  problem?: string | null;
+  /** Diagram steps in order, each written as "Name | detail". */
+  architecture?: string[] | null;
+  hard_bug?: string | null;
+  limits?: string[] | null;
   created_at: string;
   updated_at: string;
 }

@@ -1,6 +1,6 @@
 # Asif — AI Engineer Portfolio
 
-A production-ready personal portfolio built with **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **GSAP**, **React Three Fiber**, and **Supabase** (database + auth + storage). Every piece of content — projects, skills, experience, education, certifications, blog posts, résumé, profile photo, and social links — is editable from a password-protected `/admin` dashboard. No code changes needed after launch.
+A production-ready personal portfolio built with **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS**, and **Supabase** (database + auth + storage). Every piece of content — projects, skills, experience, education, certifications, blog posts, résumé, profile photo, and social links — is editable from a password-protected `/admin` dashboard. No code changes needed after launch.
 
 ## Stack
 
@@ -8,8 +8,6 @@ A production-ready personal portfolio built with **Next.js 15 (App Router)**, **
 |---|---|
 | Framework | Next.js 15, React 19, TypeScript |
 | Styling | Tailwind CSS |
-| Animation | Framer Motion (scroll reveals, modals), GSAP-ready, native canvas (particles, ripple) |
-| 3D | React Three Fiber + drei (hero orb) |
 | Database & Auth | Supabase (Postgres + Row Level Security + Auth) |
 | File storage | Supabase Storage (`media` bucket) |
 | Hosting | Vercel |
@@ -68,7 +66,7 @@ Log in at `/admin` with the account you created in step 4 above. From there:
 - **Experience / Education** — timeline entries with dates and descriptions.
 - **Certifications** — title, issuer, date, credential link, badge image.
 - **Blog** — write posts in the built-in editor; toggle "Published" to make them live. Drafts stay hidden.
-- **Profile & Settings** — hero headline, typing roles, about text, contact info, social links, profile photo, résumé PDF, and accent color.
+- **Profile & Settings** — hero headline, about text, contact info, social links, profile photo, résumé PDF, and accent color.
 
 Every save calls `revalidatePath('/')`, so changes appear on the live site within seconds — no rebuild or redeploy required.
 
@@ -102,39 +100,26 @@ src/
       settings/              # profile/about/contact/social singleton form
   components/
     layout/                # Navbar, Footer
-    effects/                # CustomCursor, ParticleField, SignalProgress, Reveal, TiltCard, RippleButton
-    three/HeroOrb.tsx       # React Three Fiber hero visual
-    sections/               # Hero, About, Skills, Projects, ProjectModal, Experience, Certifications, Blog, Contact
-    ui/                     # Button, GlassCard
+    sections/               # Hero, About, Skills, Projects, ArchitectureDiagram, Experience, Certifications, Blog, Contact
     admin/                  # ImageUploader, DeleteButton
   lib/
     supabase/client.ts       # browser Supabase client
     supabase/server.ts       # server Supabase client (Server Components/Actions)
     types.ts                # shared TypeScript types matching the DB schema
     utils.ts                # cn(), slugify(), formatDate()
-  hooks/useTypingEffect.ts
 middleware.ts               # refreshes auth session, protects /admin/*
 supabase/schema.sql          # full DB schema, RLS policies, storage bucket, seed data
 ```
 
-## 6. Animations kept from the original design
+## 6. Design
 
-- Custom cursor (dot + trailing ring) with hover states
-- Ambient particle field with mouse-follow glow
-- Scroll-progress "signal" bar
-- Glassmorphism cards throughout
-- 3D pointer-tilt on project cards
-- Water-ripple effect on buttons, cards, and links
-- Typing/erasing role rotator in the hero
-- Framer Motion scroll reveals on every section
-- Animated modal transitions for project detail views
-- A lightweight React Three Fiber distorted sphere in the hero
-
-All animations respect `prefers-reduced-motion`.
+Dark, minimal and static: no decorative animation. Public pages are cached and revalidated every 60 seconds.
+Project detail pages (`/projects/<slug>`) show Problem, Architecture, Hard bug solved and Limits; a section stays hidden until you fill it in at `/admin`.
+Existing databases need `supabase/migration_content_2026_12.sql` run once.
 
 ## 7. Performance & SEO notes
 
-This project is built with Lighthouse-friendly defaults: `next/font` for zero-layout-shift fonts, `next/image` for the avatar, code-split/dynamically-imported 3D scene (`ssr: false`) so Three.js doesn't block first paint, semantic HTML, and generated `sitemap.xml` / `robots.txt` / metadata per page. **An actual 95+ score depends on the images you upload (compress them before uploading), your final hosting region, and real content length** — run `npx lighthouse https://your-domain.com` (or Chrome DevTools → Lighthouse) after deploying and tune image sizes if needed.
+This project is built with Lighthouse-friendly defaults: `next/font` for zero-layout-shift fonts, `next/image` for the avatar, semantic HTML, and generated `sitemap.xml` / `robots.txt` / metadata per page. **An actual 95+ score depends on the images you upload (compress them before uploading), your final hosting region, and real content length** — run `npx lighthouse https://your-domain.com` (or Chrome DevTools → Lighthouse) after deploying and tune image sizes if needed.
 
 ## 8. Extending it further (not included, by design, to keep this maintainable)
 

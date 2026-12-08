@@ -1,23 +1,20 @@
 import type { MetadataRoute } from 'next';
-import { createClient } from '@/lib/supabase/server';
+import { createPublicClient } from '@/lib/supabase/public';
+import { getProjects } from '@/lib/content';
+import { getSiteUrl } from '@/lib/site';
+
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://your-domain.com';
-  const supabase = await createClient();
-
-  const { data: posts } = await supabase
-    .from('blog_posts')
-    .select('slug, updated_at')
-    .eq('published', true);
-
-  const blogEntries: MetadataRoute.Sitemap = (posts || []).map((post) => ({
-    url: `${siteUrl}/blog/${post.slug}`,
-    lastModified: post.updated_at,
-    changeFrequency: 'monthly',
-  }));
+  const siteUrl = getSiteUrl();
+  const [projects, { data: posts }] = await Promise.all([
+    getProjects(),
+    createPublicClient().from('blog_posts').select('slug, updated_at').eq('published', true),
+  ]);
 
   return [
     { url: siteUrl, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 },
-    ...blogEntries,
+    ...projects.map((p) => ({ url: `${siteUrl}/projects/${p.slug}`, lastModified: p.updated_at })),
+    ...(posts || []).map((p) => ({ url: `${siteUrl}/blog/${p.slug}`, lastModified: p.updated_at })),
   ];
 }

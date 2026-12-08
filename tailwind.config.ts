@@ -10,17 +10,13 @@ const config: Config = {
         'ink-dim': '#d1d5db',
         'ink-faint': '#9ca3af',
         accent: '#3b82f6',
+        'accent-soft': '#93c5fd',
         'accent-2': '#8b5cf6',
       },
       fontFamily: {
         display: ['var(--font-space)', 'sans-serif'],
         mono: ['var(--font-mono)', 'monospace'],
         body: ['var(--font-inter)', 'sans-serif'],
-      },
-      backdropBlur: { xs: '2px' },
-      borderRadius: { xl2: '18px' },
-      animation: {
-        'pulse-slow': 'pulse 2.4s ease-in-out infinite',
       },
     },
   },
