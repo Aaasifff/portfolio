@@ -96,6 +96,18 @@ body {
     background-position: 100% 0;
     translate: 0 -2px;
   }
+  .btn-icon {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-ink-dim backdrop-blur-sm;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    transition:
+      color 0.3s,
+      border-color 0.3s,
+      translate 0.3s ease;
+  }
+  .btn-icon:hover {
+    @apply border-cyan-300/50 text-cyan-300;
+    translate: 0 -2px;
+  }
   /* Slowly morphing water blob behind the photo. */
   .blob {
     border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
@@ -191,7 +203,8 @@ select:focus {
 /* Sections float up as they scroll into view. CSS only: nothing is hidden if unsupported. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    main > section:not(:first-child) {
+    /* Skips the hero and Projects, which are on screen at load. */
+    main > section:nth-child(n + 3) {
       animation: rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 220px;

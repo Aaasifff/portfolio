@@ -24,13 +24,16 @@ export const getProjects = cache(async (): Promise<Project[]> => {
   return unwrap(await createPublicClient().from('projects').select('*').order('sort_order')) || [];
 });
 
-/** Uploaded résumé from the admin, otherwise the PDF shipped with the site. */
-export function resumeLink(profile: Profile | null): string {
+/**
+ * Uploaded résumé from the admin, otherwise the PDF shipped with the site.
+ * By default it opens in the browser's PDF viewer; pass download to save it.
+ */
+export function resumeLink(profile: Profile | null, { download = false } = {}): string {
   const uploaded = normalizeUrl(profile?.resume_url);
   if (!uploaded || !URL.canParse(uploaded)) return '/resume.pdf';
 
   const url = new URL(uploaded);
   // Supabase storage downloads (rather than previews) with ?download=
-  if (url.hostname.endsWith('.supabase.co')) url.searchParams.set('download', 'Asif_Haneefa_CV.pdf');
+  if (download && url.hostname.endsWith('.supabase.co')) url.searchParams.set('download', 'Asif_Haneefa_CV.pdf');
   return url.toString();
 }

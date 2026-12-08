@@ -34,9 +34,16 @@ export default function Contact({ profile }: { profile: Profile | null }) {
             </a>
           </li>
         )}
-        <li>
-          <a href={resumeLink(profile)} download="Asif_Haneefa_CV.pdf" className="link inline-block py-1">
-            Résumé (PDF)
+        <li className="flex gap-4">
+          <a href={resumeLink(profile)} target="_blank" rel="noopener noreferrer" className="link inline-block py-1">
+            View CV<span className="sr-only"> (PDF, opens in a new tab)</span>
+          </a>
+          <a
+            href={resumeLink(profile, { download: true })}
+            download="Asif_Haneefa_CV.pdf"
+            className="link inline-block py-1"
+          >
+            Download CV
           </a>
         </li>
       </ul>
