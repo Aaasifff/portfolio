@@ -1,5 +1,5 @@
 import Section from '@/components/layout/Section';
-import { DEFAULT_LOCATION, resumeLink } from '@/lib/content';
+import { DEFAULT_LOCATION, HOMETOWN, resumeLink } from '@/lib/content';
 import { normalizeUrl } from '@/lib/utils';
 import type { Profile } from '@/lib/types';
 
@@ -11,7 +11,7 @@ export default function Contact({ profile }: { profile: Profile | null }) {
 
   return (
     <Section id="contact" title="Contact">
-      <p className="text-ink-dim">Based in {profile?.location || DEFAULT_LOCATION}. Email is the quickest way to reach me.</p>
+      <p className="text-ink-dim">Based in {profile?.location || DEFAULT_LOCATION}, originally from {HOMETOWN}. Email is the quickest way to reach me.</p>
       <ul className="mt-4 flex flex-col gap-1">
         {email && (
           <li>

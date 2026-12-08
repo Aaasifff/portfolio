@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { Download, FileText, MapPin } from 'lucide-react';
-import { DEFAULT_LOCATION, DEFAULT_NAME, DEFAULT_TITLE, resumeLink } from '@/lib/content';
+import { DEFAULT_LOCATION, DEFAULT_NAME, DEFAULT_TITLE, HOMETOWN, resumeLink } from '@/lib/content';
 import { normalizeUrl } from '@/lib/utils';
 import type { Profile } from '@/lib/types';
 
@@ -21,7 +21,7 @@ export default function Hero({ profile }: { profile: Profile | null }) {
           <div className="flex items-center gap-4 md:block">
             <div className="relative h-20 w-20 shrink-0 md:hidden">
               <span aria-hidden="true" className="blob absolute -inset-1.5 bg-gradient-to-br from-blue-500/60 to-violet-600/60" />
-              <Image src={photo} alt={`Photo of ${name}`} fill priority sizes="80px" className="rounded-full object-cover object-top" />
+              <Image src={photo} alt={`Photo of ${name}`} fill priority sizes="80px" className="rounded-full object-cover" />
             </div>
             <div>
               <h1 id="hero-title" className="font-display text-3xl leading-tight sm:text-5xl md:text-6xl">
@@ -30,9 +30,10 @@ export default function Hero({ profile }: { profile: Profile | null }) {
                 </span>
               </h1>
               <p className="text-base text-accent-soft sm:text-xl md:mt-1">{profile?.title || DEFAULT_TITLE}</p>
-              <p className="mt-1 flex items-center gap-1.5 text-sm text-ink-dim">
+              <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-sm text-ink-dim">
                 <MapPin size={14} aria-hidden="true" />
-                {profile?.location || DEFAULT_LOCATION}
+                <span>{profile?.location || DEFAULT_LOCATION}</span>
+                <span className="text-ink-faint">· from {HOMETOWN}</span>
               </p>
             </div>
           </div>
@@ -80,7 +81,7 @@ export default function Hero({ profile }: { profile: Profile | null }) {
             fill
             priority
             sizes="224px"
-            className="!inset-12 !h-56 !w-56 rounded-full border-2 border-cyan-300/60 object-cover object-top shadow-[0_0_50px_rgba(59,130,246,0.45)]"
+            className="!inset-12 !h-56 !w-56 rounded-full border-2 border-cyan-300/60 object-cover shadow-[0_0_50px_rgba(59,130,246,0.45)]"
           />
         </div>
       </div>
