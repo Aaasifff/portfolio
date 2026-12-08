@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Download, MapPin } from 'lucide-react';
+import { Download, FileText, MapPin } from 'lucide-react';
 import { DEFAULT_LOCATION, DEFAULT_NAME, DEFAULT_TITLE, resumeLink } from '@/lib/content';
 import { normalizeUrl } from '@/lib/utils';
 import type { Profile } from '@/lib/types';
@@ -38,11 +38,23 @@ export default function Hero({ profile }: { profile: Profile | null }) {
           </div>
       {profile?.hero_intro && <p className="mt-5 max-w-[60ch] text-ink-dim leading-relaxed">{profile.hero_intro}</p>}
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <a href={resumeLink(profile)} download="Asif_Haneefa_CV.pdf" className="btn-primary">
-          <Download size={16} aria-hidden="true" />
-          Download résumé
-        </a>
+      <div className="mt-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
+        <div className="flex items-center gap-2">
+          <a href={resumeLink(profile)} target="_blank" rel="noopener noreferrer" className="btn-primary">
+            <FileText size={16} aria-hidden="true" />
+            View CV
+            <span className="sr-only"> (PDF, opens in a new tab)</span>
+          </a>
+          <a
+            href={resumeLink(profile, { download: true })}
+            download="Asif_Haneefa_CV.pdf"
+            aria-label="Download CV (PDF)"
+            title="Download CV"
+            className="btn-icon"
+          >
+            <Download size={16} aria-hidden="true" />
+          </a>
+        </div>
         <ul className="flex gap-4 text-sm">
           {links.map((l) => (
             <li key={l.label}>
