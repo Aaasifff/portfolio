@@ -9,15 +9,19 @@ const links = [
 
 export default function Navbar() {
   return (
-    <header className="border-b border-white/10">
-      <nav aria-label="Main" className="container-page flex items-center justify-between gap-4 py-2">
-        <Link href="/" className="font-mono text-sm py-2">
+    <header className="sticky top-3 z-40 px-3 pt-3">
+      <nav
+        aria-label="Main"
+        className="mx-auto flex w-full max-w-[1000px] items-center justify-between gap-4 rounded-full border border-white/10 bg-zinc-950/60 px-5 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl"
+      >
+        <Link href="/" className="flex items-center gap-2 py-2 font-mono text-sm">
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_#3b82f6]" />
           ASIF.AI
         </Link>
         <ul className="flex items-center gap-1 sm:gap-3 text-sm text-ink-dim">
           {links.map((l) => (
             <li key={l.href} className={l.wideOnly ? 'hidden sm:block' : undefined}>
-              <Link href={l.href} className="block px-2 py-2 hover:text-ink">
+              <Link href={l.href} className="block rounded-full px-3 py-2 transition-colors duration-300 hover:bg-cyan-500/10 hover:text-cyan-300">
                 {l.label}
               </Link>
             </li>

@@ -12,29 +12,30 @@ export default function Hero({ profile }: { profile: Profile | null }) {
     { label: 'Email', href: profile?.email ? `mailto:${profile.email}` : undefined },
   ].filter((l) => l.href);
 
+  const photo = profile?.avatar_url || '/profile.jpg';
+
   return (
     <section aria-labelledby="hero-title" className="container-page pt-8 pb-4 sm:pt-16 sm:pb-8">
-      <div className="flex items-center gap-4 sm:gap-6">
-        <Image
-          src={profile?.avatar_url || '/profile.jpg'}
-          alt={`Photo of ${name}`}
-          width={96}
-          height={96}
-          priority
-          className="h-16 w-16 sm:h-24 sm:w-24 shrink-0 rounded-full object-cover object-top border border-white/10"
-        />
+      <div className="grid items-center gap-x-10 md:grid-cols-[1.35fr_1fr]">
         <div>
-          <h1 id="hero-title" className="font-display text-3xl sm:text-5xl leading-tight">
-            {name}
-          </h1>
-          <p className="text-accent-soft text-base sm:text-xl">{profile?.title || DEFAULT_TITLE}</p>
-          <p className="mt-1 flex items-center gap-1.5 text-sm text-ink-dim">
-            <MapPin size={14} aria-hidden="true" />
-            {profile?.location || DEFAULT_LOCATION}
-          </p>
-        </div>
-      </div>
-
+          <div className="flex items-center gap-4 md:block">
+            <div className="relative h-20 w-20 shrink-0 md:hidden">
+              <span aria-hidden="true" className="blob absolute -inset-1.5 bg-gradient-to-br from-blue-500/60 to-violet-600/60" />
+              <Image src={photo} alt={`Photo of ${name}`} fill priority sizes="80px" className="rounded-full object-cover object-top" />
+            </div>
+            <div>
+              <h1 id="hero-title" className="font-display text-3xl leading-tight sm:text-5xl md:text-6xl">
+                <span className="bg-gradient-to-r from-white via-cyan-200 to-violet-300 bg-clip-text text-transparent">
+                  {name}
+                </span>
+              </h1>
+              <p className="text-base text-accent-soft sm:text-xl md:mt-1">{profile?.title || DEFAULT_TITLE}</p>
+              <p className="mt-1 flex items-center gap-1.5 text-sm text-ink-dim">
+                <MapPin size={14} aria-hidden="true" />
+                {profile?.location || DEFAULT_LOCATION}
+              </p>
+            </div>
+          </div>
       {profile?.hero_intro && <p className="mt-5 max-w-[60ch] text-ink-dim leading-relaxed">{profile.hero_intro}</p>}
 
       <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -55,6 +56,21 @@ export default function Hero({ profile }: { profile: Profile | null }) {
             </li>
           ))}
         </ul>
+      </div>
+        </div>
+
+        <div className="relative mx-auto hidden h-80 w-80 md:block">
+          <span aria-hidden="true" className="blob absolute inset-0 bg-gradient-to-br from-blue-600/50 via-indigo-600/40 to-violet-600/50" />
+          <span aria-hidden="true" className="blob absolute inset-6 bg-cyan-400/20 [animation-delay:-4s] [animation-direction:reverse]" />
+          <Image
+            src={photo}
+            alt={`Photo of ${name}`}
+            fill
+            priority
+            sizes="224px"
+            className="!inset-12 !h-56 !w-56 rounded-full border-2 border-cyan-300/60 object-cover object-top shadow-[0_0_50px_rgba(59,130,246,0.45)]"
+          />
+        </div>
       </div>
     </section>
   );
