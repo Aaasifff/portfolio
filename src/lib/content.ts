@@ -6,7 +6,6 @@ import type { Profile, Project } from '@/lib/types';
 export const DEFAULT_NAME = 'Asif Haneefa';
 export const DEFAULT_TITLE = 'Junior AI & Python Developer';
 export const DEFAULT_LOCATION = 'Dubai, UAE';
-export const HOMETOWN = 'Kerala, India';
 
 /**
  * Throws on a failed query. During revalidation Next then keeps serving the
