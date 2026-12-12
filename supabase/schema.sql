@@ -210,7 +210,7 @@ insert into profile (name, title, hero_intro, about_p1, about_p2, education_summ
 values (
   'Asif Haneefa',
   'Junior AI & Python Developer',
-  '2025 graduate in AI & Data Science building offline-capable AI tools — real-time speech interfaces, local-LLM copilots, and retrieval-augmented systems that don''t need the cloud to work.',
+  'I build Python and AI applications: speech-to-text, local LLMs and retrieval-augmented generation (RAG).',
   'I build AI systems that work offline-first — pairing local speech recognition and local language models so the tools I ship don''t depend on an internet connection or a metered API to be useful.',
   'My focus right now is generative AI and retrieval-augmented generation — taking a rough enterprise idea and scoping it down into a working prototype I can ship, test, and explain in an interview.',
   E'B.E. AI & Data Science\nVinayaka Mission''s Research Foundation\n2021 – 2025',
@@ -225,36 +225,36 @@ insert into projects (title, slug, tag, summary, highlights, tech_stack, status,
 values
 (
   'AI Interview Copilot', 'ai-interview-copilot', 'Flagship · Offline AI',
-  'A real-time interview practice assistant that runs fully offline — live transcription and coaching hints without sending audio anywhere.',
+  'Practice a junior tech interview on your own computer. It asks questions, marks spoken or typed answers against a rubric and writes a practice plan.',
   array[
-    'Faster-Whisper for speech-to-text, Ollama (local LLM, defaulting to llama3.2) for coaching hints',
-    'Three-thread architecture — audio capture, transcription, inference — connected by thread-safe producer/consumer queues',
-    'Solved Whisper hallucinating on background noise using a VAD filter plus regex cleanup',
-    'Streamlit interface with a mic toggle, chat-style transcript, and collapsible settings',
-    'Built-in résumé builder: extracts from PDF/DOCX/TXT with layered fallbacks and exports via python-docx'
+    'LangGraph workflow that pauses for each answer and saves every step, so a restart continues the same interview',
+    'Custom MCP server that owns the question bank, rubrics and history',
+    'Code checks that every quote used as evidence is really in the answer, then works out the score',
+    'Marking agreed with hand marking on 98% of 46 key points, in a small test of 15 answers'
   ],
-  array['Faster-Whisper','Ollama','Streamlit','Python threading'],
+  array['Python','LangGraph','MCP','Faster-Whisper','Ollama','Streamlit','Docker'],
   'shipped', true, 1
 ),
 (
-  'LexiRAG', 'lexirag', 'In progress · RAG',
-  'A scoped-down working prototype of a legal-document question-answering platform, distilled from a larger enterprise spec into something shippable.',
+  'ClauseRAG', 'clauserag', 'RAG',
+  'Answers plain-English questions about contracts and cites the document and page. It runs on your own computer, so confidential files stay there.',
   array[
-    'Question-answering over uploaded contracts using retrieval-augmented generation',
-    'Local/offline stack — Ollama for both embeddings and the LLM',
-    'Built as a portfolio-ready demonstration of scoping a big idea down to a working core'
+    'Hybrid search: 75% vector similarity and 25% BM25 keyword match over clause-sized chunks',
+    'Reads PDF, Word, text and Markdown files',
+    'Got 15 of 15 test questions right and refused all 5 that had no answer, in a small test on two fictional contracts'
   ],
-  array['Ollama embeddings','Local LLM','RAG pipeline'],
-  'in_progress', true, 2
+  array['Python','ChromaDB','BM25','Ollama','Streamlit','PyMuPDF'],
+  'shipped', true, 2
 ),
 (
   'Wayfound', 'wayfound', 'Web app',
   'A travel exploration app with a field-journal feel — describe where you want to go, get destinations, hidden gems, and tiered trip packages back as structured data.',
   array[
-    'Single-file React app styled with Tailwind CSS',
-    'Anthropic API integration returning structured JSON: destinations, hidden gems, local customs, and tiered travel packages'
+    'React page with a small Express server that keeps the API key private',
+    'Asks Claude for a fixed structure and checks the reply before showing it',
+    'Demo mode shows one hand-written sample without an API key'
   ],
-  array['React','Tailwind CSS','Anthropic API'],
+  array['React','Express','Tailwind CSS','Anthropic API','Zod'],
   'shipped', true, 3
 )
 on conflict do nothing;
@@ -264,7 +264,7 @@ insert into skills (category, name, sort_order) values
 ('Core & Data','Pandas',4),('Core & Data','NumPy',5),('Core & Data','Matplotlib',6),
 ('Generative AI & LLMs','RAG',1),('Generative AI & LLMs','Ollama (local LLMs)',2),
 ('Generative AI & LLMs','Anthropic API',3),('Generative AI & LLMs','Prompt Engineering',4),
-('Speech & NLP','Faster-Whisper',1),('Speech & NLP','NLP',2),('Speech & NLP','Real-time audio pipelines',3),
+('Speech & NLP','Faster-Whisper',1),('Speech & NLP','NLP',2),('Speech & NLP','Speech-to-text',3),
 ('Frameworks & Tools','Streamlit',1),('Frameworks & Tools','React',2),
 ('Frameworks & Tools','Tailwind CSS',3),('Frameworks & Tools','Git',4),
 ('Document Intelligence','pypdf',1),('Document Intelligence','pdfplumber',2),
